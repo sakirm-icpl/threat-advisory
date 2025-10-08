@@ -11,10 +11,15 @@
       "confidence": 0.85,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2025-09-30T00:00:00",
-        "updated_at": "2025-09-30T00:00:00",
+        "created_at": "2025-09-30",
+        "updated_at": "2025-09-30",
         "description": "Detects Argo CD version from API response. This pattern matches the version string commonly returned by Argo CD in the /api/version endpoint.",
-        "tags": ["argocd", "kubernetes", "ci-cd", "devops"],
+        "tags": [
+          "argocd",
+          "kubernetes",
+          "ci-cd",
+          "devops"
+        ],
         "test_cases": [
           {
             "input": "{\"Version\":\"v2.11.3\",\"BuildDate\":\"...\",\"GitCommit\":\"...\"}",
@@ -24,6 +29,21 @@
             "input": "{\"Version\":\"v2.6.5\",\"BuildDate\":\"...\",\"GitCommit\":\"...\"}",
             "expected_version": "2.6.5"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "web",
+          "internet"
         ]
       }
     }

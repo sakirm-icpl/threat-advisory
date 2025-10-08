@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Pattern Tester - Regex Intelligence Exchange</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        
+        .panel:hover {
+            box-shadow: var(--box-shadow-hover);
+            transform: translateY(-2px);
+        }
+        
+        .panel-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            color: var(--secondary-color);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results-container {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .result-card {
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-success {
+            background-color: #d4edda;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .result-error {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .result-warning {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .match-item {
+            background-color: #e8f4f8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: var(--border-radius);
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .match-header {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .match-details {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+            overflow-x: auto;
+        }
+        
+        .explanation-section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-top: 20px;
+        }
+        
+        .pattern-library {
+            margin-top: 30px;
+        }
+        
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .pattern-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pattern-card:hover {
+            background: #e3f2fd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .pattern-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+        }
+        
+        .pattern-card:hover::before {
+            animation: shine 1s;
+        }
+        
+        @keyframes shine {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .pattern-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .pattern-category {
+            font-size: 0.9em;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .pattern-preview {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .code {
+            font-family: 'Courier New', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .copy-button {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .copy-button:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-vial"></i> Regex Pattern Tester</h1>
+            <p class="subtitle">Test and validate regex patterns for the Regex Intelligence Exchange</p>
+        </header>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="patternCount">0</div>
+                <div class="stat-label">Patterns</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="categoryCount">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="vendorCount">0</div>
+                <div class="stat-label">Vendors</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-flask"></i> Pattern Testing</h2>
+                
+                <div class="input-group">
+                    <label for="patternInput"><i class="fas fa-code"></i> Regex Pattern:</label>
+                    <input type="text" id="patternInput" placeholder="Enter regex pattern (e.g., Server: Apache/(\d+\.\d+\.\d+))">
+                </div>
+                
+                <div class="input-group">
+                    <label for="textInput"><i class="fas fa-align-left"></i> Test Text:</label>
+                    <textarea id="textInput" placeholder="Enter text to test against the pattern&#10;&#10;Example:&#10;Server: Apache/2.4.41 (Ubuntu)&#10;X-Powered-By: PHP/7.4.3&#10;Database: MySQL 8.0.21"></textarea>
+                </div>
+                
+                <div class="input-group">
+                    <label for="versionGroup"><i class="fas fa-list-ol"></i> Version Capture Group:</label>
+                    <input type="number" id="versionGroup" value="1" min="0">
+                </div>
+                
+                <div class="button-group">
+                    <button id="testButton" class="btn-primary"><i class="fas fa-play"></i> Test Pattern</button>
+                    <button id="clearButton" class="btn-secondary"><i class="fas fa-broom"></i> Clear</button>
+                    <button id="explainButton" class="btn-secondary"><i class="fas fa-question-circle"></i> Explain</button>
+                </div>
+                
+                <div class="results-container" id="resultsContainer"></div>
+            </div>
+            
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-book"></i> Pattern Library</h2>
+                <p>Select a pattern from the library to automatically populate the testing fields:</p>
+                
+                <div class="input-group">
+                    <label for="categoryFilter"><i class="fas fa-filter"></i> Filter by Category:</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="web">Web</option>
+                        <option value="database">Database</option>
+                        <option value="networking">Networking</option>
+                        <option value="cms">CMS</option>
+                        <option value="framework">Framework</option>
+                        <option value="messaging">Messaging</option>
+                        <option value="os">Operating System</option>
+                        <option value="secrets">Secrets</option>
+                    </select>
+                </div>
+                
+                <div class="pattern-library">
+                    <div class="pattern-grid" id="patternGrid">
+                        <!-- Patterns will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation-section">
+            <h2 class="panel-title"><i class="fas fa-info-circle"></i> How to Use This Tester</h2>
+            <div class="input-group">
+                <h3>Testing Custom Patterns</h3>
+                <ol>
+                    <li>Enter a regex pattern in the "Regex Pattern" field</li>
+                    <li>Enter text to test in the "Test Text" field</li>
+                    <li>Specify which capture group contains the version information</li>
+                    <li>Click "Test Pattern" to see results</li>
+                </ol>
+                
+                <h3>Using Pattern Library</h3>
+                <ol>
+                    <li>Select a category from the dropdown to filter patterns</li>
+                    <li>Click on any pattern card to load it into the testing fields</li>
+                    <li>Modify the test text if needed</li>
+                    <li>Click "Test Pattern" to see results</li>
+                </ol>
+                
+                <h3>Example Patterns</h3>
+                <ul>
+                    <li><span class="code">Server: Apache/(\d+\.\d+\.\d+)</span> - Apache HTTPD version detection</li>
+                    <li><span class="code">X-Powered-By: PHP/(\d+\.\d+\.\d+)</span> - PHP version detection</li>
+                    <li><span class="code">Database: MySQL (\d+\.\d+\.\d+)</span> - MySQL version detection</li>
+                    <li><span class="code">(AKIA[0-9A-Z]{16})</span> - AWS Access Key detection</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Regex Intelligence Exchange Pattern Tester | Part of the Regex Intelligence Exchange project</p>
+            <p>This tool helps security professionals test and validate regex patterns for version detection.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Sample pattern library data
+        const patternLibrary = [
+            {
+                name: "Apache HTTPD Server",
+                category: "web",
+                pattern: "Server: Apache/([\\d.]+)",
+                vendor: "Apache",
+                product: "HTTPD",
+                description: "Detects Apache HTTPD version from HTTP server banner"
+            },
+            {
+                name: "NGINX Web Server",
+                category: "web",
+                pattern: "Server: nginx/([\\d.]+)",
+                vendor: "NGINX",
+                product: "NGINX",
+                description: "Detects NGINX version from HTTP server banner"
+            },
+            {
+                name: "MySQL Database",
+                category: "database",
+                pattern: "MySQL ([\\d.]+)",
+                vendor: "Oracle",
+                product: "MySQL",
+                description: "Detects MySQL version from various sources"
+            },
+            {
+                name: "PostgreSQL Database",
+                category: "database",
+                pattern: "PostgreSQL ([\\d.]+)",
+                vendor: "PostgreSQL Global Development Group",
+                product: "PostgreSQL",
+                description: "Detects PostgreSQL version from database banners"
+            },
+            {
+                name: "AWS Access Key",
+                category: "secrets",
+                pattern: "(AKIA[0-9A-Z]{16})",
+                vendor: "Amazon Web Services",
+                product: "AWS Access Key",
+                description: "Detects AWS Access Key IDs in text"
+            },
+            {
+                name: "GitHub Personal Access Token",
+                category: "secrets",
+                pattern: "(ghp_[a-zA-Z0-9]{36})",
+                vendor: "GitHub",
+                product: "GitHub Personal Access Token",
+                description: "Detects GitHub Personal Access Tokens in text"
+            },
+            {
+                name: "Email Address",
+                category: "secrets",
+                pattern: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b",
+                vendor: "Internet Standards",
+                product: "Email Address",
+                description: "Detects email addresses in text"
+            },
+            {
+                name: "Docker Container ID",
+                category: "framework",
+                pattern: "\\b([0-9a-f]{12}|[0-9a-f]{64})\\b",
+                vendor: "Docker",
+                product: "Docker Engine",
+                description: "Detects Docker container IDs in text"
+            }
+        ];
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats
+            document.getElementById('patternCount').textContent = patternLibrary.length;
+            document.getElementById('categoryCount').textContent = [...new Set(patternLibrary.map(p => p.category))].length;
+            document.getElementById('vendorCount').textContent = [...new Set(patternLibrary.map(p => p.vendor))].length;
+            
+            // Load pattern library
+            loadPatternLibrary();
+            
+            // Set up event listeners
+            document.getElementById('testButton').addEventListener('click', testPattern);
+            document.getElementById('clearButton').addEventListener('click', clearForm);
+            document.getElementById('explainButton').addEventListener('click', explainPattern);
+            document.getElementById('categoryFilter').addEventListener('change', loadPatternLibrary);
+        });
+        
+        // Load pattern library based on filter
+        function loadPatternLibrary() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const patternGrid = document.getElementById('patternGrid');
+            
+            // Filter patterns
+            let filteredPatterns = patternLibrary;
+            if (categoryFilter !== 'all') {
+                filteredPatterns = patternLibrary.filter(p => p.category === categoryFilter);
+            }
+            
+            // Clear grid
+            patternGrid.innerHTML = '';
+            
+            // Add patterns to grid
+            filteredPatterns.forEach(pattern => {
+                const patternCard = document.createElement('div');
+                patternCard.className = 'pattern-card';
+                patternCard.innerHTML = `
+                    <div class="pattern-name"><i class="fas fa-regular fa-file-code"></i> ${pattern.name}</div>
+                    <div class="pattern-category"><i class="fas fa-tag"></i> ${pattern.category} • ${pattern.vendor}</div>
+                    <div class="pattern-preview">${pattern.pattern}</div>
+                `;
+                patternCard.addEventListener('click', () => loadPattern(pattern));
+                patternGrid.appendChild(patternCard);
+            });
+        }
+        
+        // Load a pattern into the testing fields
+        function loadPattern(pattern) {
+            document.getElementById('patternInput').value = pattern.pattern;
+            document.getElementById('versionGroup').value = 1;
+            showNotification(`Loaded pattern: ${pattern.name}`, 'success');
+        }
+        
+        // Test the pattern
+        function testPattern() {
+            const patternInput = document.getElementById('patternInput').value;
+            const textInput = document.getElementById('textInput').value;
+            const versionGroup = parseInt(document.getElementById('versionGroup').value);
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            // Clear previous results
+            resultsContainer.style.display = 'none';
+            resultsContainer.innerHTML = '';
+            
+            if (!patternInput || !textInput) {
+                showResult('Please enter both a pattern and test text.', 'error');
+                return;
+            }
+            
+            try {
+                const regex = new RegExp(patternInput, 'g');
+                const matches = [];
+                let match;
+                
+                // Find all matches
+                while ((match = regex.exec(textInput)) !== null) {
+                    matches.push({
+                        fullMatch: match[0],
+                        version: versionGroup > 0 && match[versionGroup] ? match[versionGroup] : 'N/A',
+                        groups: match.slice(1),
+                        index: match.index
+                    });
+                }
+                
+                if (matches.length > 0) {
+                    let resultHtml = `<h3>Match Results</h3>`;
+                    resultHtml += `<p>Found ${matches.length} match${matches.length > 1 ? 'es' : ''}:</p>`;
+                    
+                    matches.forEach((match, index) => {
+                        resultHtml += `
+                            <div class="match-item">
+                                <div class="match-header"><i class="fas fa-check-circle"></i> Match ${index + 1}</div>
+                                <div class="match-details"><strong>Full match:</strong> ${escapeHtml(match.fullMatch)}</div>
+                                <div class="match-details"><strong>Version (group ${versionGroup}):</strong> ${escapeHtml(match.version)}</div>
+                                <div class="match-details"><strong>Position:</strong> ${match.index}</div>
+                                <div class="match-details"><strong>All groups:</strong> ${match.groups.map((g, i) => `${i + 1}: ${escapeHtml(g || 'undefined')}`).join(', ')}</div>
+                            </div>
+                        `;
+                    });
+                    
+                    showResult(resultHtml, 'success');
+                } else {
+                    showResult('<div class="match-item"><i class="fas fa-exclamation-triangle"></i> No matches found for the given pattern.</div>', 'warning');
+                }
+            } catch (error) {
+                showResult(`<i class="fas fa-exclamation-circle"></i> Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Explain the pattern
+        function explainPattern() {
+            const patternInput = document.getElementById('patternInput').value;
+            
+            if (!patternInput) {
+                showNotification('Please enter a pattern to explain.', 'error');
+                return;
+            }
+            
+            // Simple pattern explanation (in a real app, this would be more sophisticated)
+            let explanation = `<h3>Pattern Explanation</h3>`;
+            explanation += `<div class="match-item">`;
+            explanation += `<p><strong>Pattern:</strong> <code>${escapeHtml(patternInput)}</code></p>`;
+            
+            if (patternInput.includes('\\d')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>\\d</code> matches any digit (0-9)</p>`;
+            }
+            
+            if (patternInput.includes('+')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>+</code> matches one or more of the preceding element</p>`;
+            }
+            
+            if (patternInput.includes('*')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>*</code> matches zero or more of the preceding element</p>`;
+            }
+            
+            if (patternInput.includes('.')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>.</code> matches any character except newline</p>`;
+            }
+            
+            if (patternInput.includes('()')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>()</code> creates a capturing group</p>`;
+            }
+            
+            if (patternInput.includes('[]')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>[]</code> defines a character class</p>`;
+            }
+            
+            if (patternInput.includes('{}')) {
+                explanation += `<p><i class="fas fa-info-circle"></i> <code>{}</code> specifies exact number of matches</p>`;
+            }
+            
+            explanation += `</div>`;
+            
+            showResult(explanation, 'success');
+        }
+        
+        // Show result in the results container
+        function showResult(html, type) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.innerHTML = html;
+            
+            // Set appropriate class based on result type
+            resultsContainer.className = 'results-container';
+            if (type === 'success') {
+                resultsContainer.classList.add('result-success');
+            } else if (type === 'error') {
+                resultsContainer.classList.add('result-error');
+            } else if (type === 'warning') {
+                resultsContainer.classList.add('result-warning');
+            }
+            
+            resultsContainer.style.display = 'block';
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Clear the form
+        function clearForm() {
+            document.getElementById('patternInput').value = '';
+            document.getElementById('textInput').value = '';
+            document.getElementById('versionGroup').value = '1';
+            document.getElementById('resultsContainer').style.display = 'none';
+            showNotification('Form cleared', 'success');
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

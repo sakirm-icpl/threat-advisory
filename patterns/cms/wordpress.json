@@ -11,15 +11,35 @@
       "confidence": 0.85,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects WordPress version from X-Powered-By header when hosted on WP Engine. This is one of several ways WordPress versions can be detected.",
-        "tags": ["cms", "wordpress", "blog", "wp-engine"],
+        "tags": [
+          "cms",
+          "wordpress",
+          "blog",
+          "wp-engine"
+        ],
         "test_cases": [
           {
             "input": "X-Powered-By: WP Engine 5.9.3",
             "expected_version": "5.9.3"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "web",
+          "cms"
         ]
       }
     },
@@ -34,15 +54,35 @@
       "confidence": 0.9,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects WordPress version from the generator meta tag in HTML content. This is commonly found in WordPress sites.",
-        "tags": ["cms", "wordpress", "blog", "html"],
+        "tags": [
+          "cms",
+          "wordpress",
+          "blog",
+          "html"
+        ],
         "test_cases": [
           {
             "input": "<meta name=\"generator\" content=\"WordPress 6.1.1\">",
             "expected_version": "6.1.1"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "web",
+          "cms"
         ]
       }
     }

@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: VersionIntel Documentation
-    url: https://github.com/your-username/versionintel/blob/main/docs/README.md
+  - name: Regex Intelligence Exchange Documentation
+    url: https://github.com/sakirm-icpl/threat-advisory/blob/master/README.md
     about: Check our documentation for help with installation, usage, and troubleshooting
   - name: Community Discussions
-    url: https://github.com/your-username/versionintel/discussions
-    about: Ask questions, share ideas, and connect with other VersionIntel users
+    url: https://github.com/sakirm-icpl/threat-advisory/discussions
+    about: Ask questions, share ideas, and connect with other Regex Intelligence Exchange users
   - name: Security Issues
-    url: security@versionintel.org
+    url: security@regex-intel.org
     about: Report security vulnerabilities responsibly (do not use public issues)

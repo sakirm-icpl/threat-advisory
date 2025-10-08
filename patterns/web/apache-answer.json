@@ -11,10 +11,16 @@
       "confidence": 0.75,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2025-09-30T00:00:00",
-        "updated_at": "2025-09-30T00:00:00",
-        "description": "Detects Apache Answer version from asset hash. This pattern matches the hash in JavaScript/CSS asset filenames commonly used by Apache Answer.",
-        "tags": ["apache-answer", "qna", "javascript", "web-application"],
+        "created_at": "2025-09-30",
+        "updated_at": "2025-10-08",
+        "description": "Detects Apache Answer version from asset hash. This pattern matches the hash in JavaScript/CSS asset filenames commonly used by Apache Answer. Refactored to improve performance and reduce alternation complexity.",
+        "tags": [
+          "apache-answer",
+          "qna",
+          "javascript",
+          "web-application",
+          "refactored"
+        ],
         "test_cases": [
           {
             "input": "main.dadb9922.js",
@@ -23,7 +29,26 @@
           {
             "input": "app.1c3bc641.css",
             "expected_version": "1c3bc641"
+          },
+          {
+            "input": "other.dadb9922.js",
+            "expected_version": null
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "web",
+          "internet"
         ]
       }
     }

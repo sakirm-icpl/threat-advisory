@@ -11,10 +11,15 @@
       "confidence": 0.85,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2025-09-30T00:00:00",
-        "updated_at": "2025-09-30T00:00:00",
+        "created_at": "2025-09-30",
+        "updated_at": "2025-09-30",
         "description": "Detects Apache Traffic Server version from HTTP response. This pattern matches the server identification commonly returned by Apache Traffic Server.",
-        "tags": ["http", "apache", "proxy", "traffic-server"],
+        "tags": [
+          "http",
+          "apache",
+          "proxy",
+          "traffic-server"
+        ],
         "test_cases": [
           {
             "input": "ATS/9.0.1",
@@ -24,6 +29,21 @@
             "input": "ATS/10.1.2",
             "expected_version": "10.1.2"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "web",
+          "internet"
         ]
       }
     }

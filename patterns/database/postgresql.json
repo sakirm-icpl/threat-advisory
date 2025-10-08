@@ -11,10 +11,15 @@
       "confidence": 0.95,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects PostgreSQL version from database banner or startup messages. This is a reliable indicator when connecting to PostgreSQL databases.",
-        "tags": ["database", "postgresql", "sql", "db"],
+        "tags": [
+          "database",
+          "postgresql",
+          "sql",
+          "db"
+        ],
         "test_cases": [
           {
             "input": "PostgreSQL 15.2 (Debian 15.2-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit",
@@ -24,6 +29,21 @@
             "input": "PostgreSQL 12.10 on x86_64-pc-linux-gnu",
             "expected_version": "12.10"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "database",
+          "backend"
         ]
       }
     }

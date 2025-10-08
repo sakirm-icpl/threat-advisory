@@ -1,0 +1,41 @@
+{
+  "patterns": [
+    {
+      "name": "Kubernetes Cluster Name",
+      "category": "framework",
+      "pattern": "kubernetes\\.io/cluster/([a-z0-9]([-a-z0-9]*[a-z0-9])?)",
+      "vendor": "Kubernetes",
+      "product": "Kubernetes",
+      "version_group": 1,
+      "priority": 130,
+      "confidence": 0.85,
+      "metadata": {
+        "author": "Security Scanner Team",
+        "contributors": ["Security Scanner Team"],
+        "created_at": "2025-10-08",
+        "updated_at": "2025-10-08",
+        "description": "Detects Kubernetes cluster names in text. Kubernetes cluster names follow DNS label conventions with lowercase alphanumeric characters and hyphens.",
+        "tags": ["kubernetes", "container", "devops", "orchestration"],
+        "supported_engines": ["python", "javascript", "go", "java"],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "low",
+        "false_negative_likelihood": "medium",
+        "platform_tags": ["container", "devops", "kubernetes", "cloud"],
+        "test_cases": [
+          {
+            "input": "kubernetes.io/cluster/my-cluster-name",
+            "expected_version": "my-cluster-name"
+          },
+          {
+            "input": "Cluster: kubernetes.io/cluster/production-cluster",
+            "expected_version": "production-cluster"
+          },
+          {
+            "input": "This is just text without cluster names",
+            "expected_version": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -11,10 +11,15 @@
       "confidence": 0.9,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects Ubuntu version from SSH login banner. This is commonly seen when connecting to Ubuntu servers via SSH.",
-        "tags": ["os", "ubuntu", "linux", "ssh"],
+        "tags": [
+          "os",
+          "ubuntu",
+          "linux",
+          "ssh"
+        ],
         "test_cases": [
           {
             "input": "Welcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.15.0-76-generic x86_64)",
@@ -24,6 +29,20 @@
             "input": "Welcome to Ubuntu 20.04.6 LTS (GNU/Linux 5.4.0-150-generic x86_64)",
             "expected_version": "20.04.6"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "operating-system"
         ]
       }
     }

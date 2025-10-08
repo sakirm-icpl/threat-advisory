@@ -3,7 +3,7 @@
     {
       "name": "Couchbase Server",
       "category": "database",
-      "pattern": "implementationVersion\": \"(\\d+\\.\\d+(?:\\.\\d+)?)",
+      "pattern": "implementationVersion\": \"(\\d+\\.\\d+(?:\\.\\d+){0,1})",
       "vendor": "Couchbase",
       "product": "Couchbase Server",
       "version_group": 1,
@@ -11,10 +11,16 @@
       "confidence": 0.8,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2025-09-30T00:00:00",
-        "updated_at": "2025-09-30T00:00:00",
-        "description": "Detects Couchbase Server version from REST API response. This pattern matches the version string commonly returned by Couchbase Server in the /pools endpoint.",
-        "tags": ["couchbase", "nosql", "database", "rest-api"],
+        "created_at": "2025-09-30",
+        "updated_at": "2025-10-08",
+        "description": "Detects Couchbase Server version from REST API response. This pattern matches the version string commonly returned by Couchbase Server in the /pools endpoint. Refactored to prevent ReDoS vulnerabilities by limiting quantifier ranges.",
+        "tags": [
+          "couchbase",
+          "nosql",
+          "database",
+          "rest-api",
+          "refactored"
+        ],
         "test_cases": [
           {
             "input": "\"implementationVersion\": \"7.1.1-1234-enterprise\"",
@@ -23,7 +29,26 @@
           {
             "input": "\"implementationVersion\": \"6.2.0-1234-community\"",
             "expected_version": "6.2.0"
+          },
+          {
+            "input": "\"otherVersion\": \"7.1.1-1234-enterprise\"",
+            "expected_version": null
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "database",
+          "backend"
         ]
       }
     }

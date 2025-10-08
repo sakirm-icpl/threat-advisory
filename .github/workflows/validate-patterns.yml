@@ -19,6 +19,17 @@ jobs:
         with:
           python-version: '3.8'
 
-      - name: Validate all patterns
+      - name: Validate all patterns with security checks
         run: |
-          python tools/validate-all-patterns.py
+          python tools/enhanced-validate-patterns.py all
+
+      - name: Generate security audit report
+        run: |
+          python tools/audit-patterns-security.py
+
+      - name: Upload security audit report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-audit-report
+          path: SECURITY_AUDIT_REPORT.md

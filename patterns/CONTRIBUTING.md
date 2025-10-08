@@ -30,6 +30,8 @@ Before creating a pattern, conduct thorough research:
 - Balance specificity with flexibility for version format variations
 - Escape special regex characters properly
 - Test against various version formats for the product
+- Avoid patterns susceptible to ReDoS (Regular Expression Denial of Service)
+- Limit quantifier ranges to prevent catastrophic backtracking
 
 ### Metadata Standards
 - Provide accurate and complete metadata
@@ -37,6 +39,11 @@ Before creating a pattern, conduct thorough research:
 - Select appropriate categories and tags
 - Write clear, concise descriptions
 - Set realistic confidence scores based on testing
+- Include contributor information
+- Specify supported regex engines when known
+- Estimate runtime complexity
+- Assess false positive/negative likelihood
+- Add platform-specific tags
 
 ### Test Cases
 Every pattern must include test cases that:
@@ -77,13 +84,34 @@ Confidence represents how accurately the pattern extracts versions:
 | 0.3-0.49 | Low | Often inaccurate or inconsistent |
 | 0.0-0.29 | Very Low | Frequently produces incorrect results |
 
+## False Positive/Negative Likelihood
+
+Assess and document the likelihood of false positives and negatives:
+
+| Value | Meaning |
+|-------|---------|
+| low | Rare occurrences in testing |
+| medium | Occasional occurrences in testing |
+| high | Frequent occurrences in testing |
+
+## Runtime Complexity
+
+Estimate the time complexity of your regex pattern:
+
+| Value | Meaning |
+|-------|---------|
+| O(1) | Constant time |
+| O(n) | Linear time (recommended) |
+| O(n²) | Quadratic time (use with caution) |
+| O(2^n) | Exponential time (avoid) |
+
 ## Detailed Pull Request Process for Patterns
 
 ### Before Creating a Pull Request
 
 1. **Validate your pattern**:
    ```bash
-   python ../tools/validate-pattern.py your-new-pattern.json
+   python ../tools/enhanced-validate-patterns.py your-new-pattern.json
    ```
 
 2. **Check for duplicates**:
@@ -95,6 +123,7 @@ Confidence represents how accurately the pattern extracts versions:
    - Check that your regex is correctly escaped
    - Verify all test cases pass
    - Confirm metadata is accurate and complete
+   - Verify no ReDoS vulnerabilities exist
 
 ### Creating Your Pull Request
 
@@ -121,6 +150,7 @@ Confidence represents how accurately the pattern extracts versions:
      * Where the version information is typically found
      * How you validated the pattern
      * Any special considerations
+     * Security considerations (ReDoS, performance, etc.)
 
 ### After Submitting Your Pull Request
 
@@ -138,6 +168,7 @@ Confidence represents how accurately the pattern extracts versions:
    - **Low confidence score**: Improve the regex or adjust the score based on testing
    - **Inaccurate metadata**: Correct any factual errors
    - **Poor description**: Clarify what the pattern detects
+   - **Security vulnerabilities**: Refactor to prevent ReDoS or other issues
 
 ## Review Process
 

@@ -11,15 +11,36 @@
       "confidence": 0.95,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects Cisco IOS version from banner or system information. This pattern matches the detailed version string format used by Cisco devices.",
-        "tags": ["networking", "cisco", "router", "switch", "ios"],
+        "tags": [
+          "networking",
+          "cisco",
+          "router",
+          "switch",
+          "ios"
+        ],
         "test_cases": [
           {
             "input": "Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE11, RELEASE SOFTWARE (fc3)",
             "expected_version": "15.0(2)SE11"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "networking",
+          "infrastructure"
         ]
       }
     },
@@ -34,15 +55,36 @@
       "confidence": 0.9,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects Cisco IOS version from simplified version strings that might appear in logs or other outputs.",
-        "tags": ["networking", "cisco", "router", "switch", "ios"],
+        "tags": [
+          "networking",
+          "cisco",
+          "router",
+          "switch",
+          "ios"
+        ],
         "test_cases": [
           {
             "input": "System restarted at 10:30:15 UTC Wed Jul 15 2020 Cisco IOS Version 15.2(4)M11",
             "expected_version": "15.2(4)M11"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "networking",
+          "infrastructure"
         ]
       }
     }

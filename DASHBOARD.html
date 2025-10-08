@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Regex Intelligence Exchange Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .high-priority { background-color: #d4edda; }
+        .medium-priority { background-color: #fff3cd; }
+        .low-priority { background-color: #f8d7da; }
+        .refactored { background-color: #cce5ff; }
+        .metric-card { border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin: 10px 0; }
+        .metric-value { font-size: 24px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+<h1>Regex Intelligence Exchange Dashboard</h1>
+<p>Generated on: 2025-10-08 16:38:16</p>
+<h2>Summary Metrics</h2>
+<div style="display: flex; flex-wrap: wrap;">
+<div class="metric-card"><div class="metric-value">42</div><div>Total Patterns</div></div>
+<div class="metric-card"><div class="metric-value">88</div><div>Total Test Cases</div></div>
+<div class="metric-card"><div class="metric-value">1</div><div>Contributors</div></div>
+<div class="metric-card"><div class="metric-value">4</div><div>Refactored Patterns</div></div>
+</div>
+<h2>Patterns by Category</h2>
+<table>
+<tr><th>Category</th><th>Count</th></tr>
+<tr><td>cms</td><td>5</td></tr>
+<tr><td>database</td><td>3</td></tr>
+<tr><td>framework</td><td>3</td></tr>
+<tr><td>messaging</td><td>3</td></tr>
+<tr><td>networking</td><td>6</td></tr>
+<tr><td>os</td><td>1</td></tr>
+<tr><td>secrets</td><td>8</td></tr>
+<tr><td>web</td><td>13</td></tr>
+</table>
+<h2>Patterns by Vendor</h2>
+<table>
+<tr><th>Vendor</th><th>Count</th></tr>
+<tr><td>Amazon Web Services</td><td>1</td></tr>
+<tr><td>Apache</td><td>4</td></tr>
+<tr><td>Apiman</td><td>1</td></tr>
+<tr><td>Argoproj</td><td>1</td></tr>
+<tr><td>Blackmoon FTP Server</td><td>1</td></tr>
+<tr><td>Canonical</td><td>1</td></tr>
+<tr><td>Cisco</td><td>2</td></tr>
+<tr><td>ConcreteCMS</td><td>1</td></tr>
+<tr><td>Couchbase</td><td>1</td></tr>
+<tr><td>Django Software Foundation</td><td>1</td></tr>
+<tr><td>Docker</td><td>1</td></tr>
+<tr><td>Drupal</td><td>2</td></tr>
+<tr><td>Elastic</td><td>1</td></tr>
+<tr><td>Ethereum</td><td>1</td></tr>
+<tr><td>F5 Networks</td><td>1</td></tr>
+<tr><td>Financial Services</td><td>1</td></tr>
+<tr><td>GitHub</td><td>2</td></tr>
+<tr><td>Google</td><td>1</td></tr>
+<tr><td>Internet Standards</td><td>1</td></tr>
+<tr><td>Karjasoft</td><td>1</td></tr>
+<tr><td>Kubernetes</td><td>1</td></tr>
+<tr><td>Liferay</td><td>1</td></tr>
+<tr><td>Microsoft</td><td>1</td></tr>
+<tr><td>OpenBSD</td><td>1</td></tr>
+<tr><td>Oracle</td><td>1</td></tr>
+<tr><td>PostgreSQL Global Development Group</td><td>1</td></tr>
+<tr><td>Telecommunications</td><td>1</td></tr>
+<tr><td>Trustwave</td><td>2</td></tr>
+<tr><td>VMware</td><td>2</td></tr>
+<tr><td>Visa</td><td>1</td></tr>
+<tr><td>Whitsoft Development</td><td>1</td></tr>
+<tr><td>WordPress</td><td>2</td></tr>
+<tr><td>ZenML</td><td>1</td></tr>
+</table>
+<h2>Pattern Details</h2>
+<table>
+<tr><th>Name</th><th>Category</th><th>Vendor</th><th>Product</th><th>Priority</th><th>Confidence</th><th>Test Cases</th><th>Refactored</th></tr>
+<tr class="high-priority">
+<td>Concrete CMS</td>
+<td>cms</td>
+<td>ConcreteCMS</td>
+<td>Concrete CMS</td>
+<td>150</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Drupal CMS - Generator Meta Tag</td>
+<td>cms</td>
+<td>Drupal</td>
+<td>Drupal</td>
+<td>160</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Drupal CMS - X-Generator Header</td>
+<td>cms</td>
+<td>Drupal</td>
+<td>Drupal</td>
+<td>150</td>
+<td>0.85</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>WordPress CMS</td>
+<td>cms</td>
+<td>WordPress</td>
+<td>WordPress</td>
+<td>150</td>
+<td>0.85</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>WordPress Generator Meta Tag</td>
+<td>cms</td>
+<td>WordPress</td>
+<td>WordPress</td>
+<td>160</td>
+<td>0.90</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority refactored">
+<td>Couchbase Server</td>
+<td>database</td>
+<td>Couchbase</td>
+<td>Couchbase Server</td>
+<td>150</td>
+<td>0.80</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="high-priority">
+<td>MySQL Database</td>
+<td>database</td>
+<td>Oracle</td>
+<td>MySQL</td>
+<td>150</td>
+<td>0.80</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>PostgreSQL Database - Banner</td>
+<td>database</td>
+<td>PostgreSQL Global Development Group</td>
+<td>PostgreSQL</td>
+<td>170</td>
+<td>0.95</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>Django Framework - X-Powered-By Header</td>
+<td>framework</td>
+<td>Django Software Foundation</td>
+<td>Django</td>
+<td>140</td>
+<td>0.80</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>Docker Container ID</td>
+<td>framework</td>
+<td>Docker</td>
+<td>Docker Engine</td>
+<td>140</td>
+<td>0.80</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>Kubernetes Cluster Name</td>
+<td>framework</td>
+<td>Kubernetes</td>
+<td>Kubernetes</td>
+<td>130</td>
+<td>0.85</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Apache Pulsar</td>
+<td>messaging</td>
+<td>Apache</td>
+<td>Pulsar</td>
+<td>150</td>
+<td>0.85</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>RabbitMQ - Management UI</td>
+<td>messaging</td>
+<td>VMware</td>
+<td>RabbitMQ</td>
+<td>150</td>
+<td>0.85</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>RabbitMQ - Server Banner</td>
+<td>messaging</td>
+<td>VMware</td>
+<td>RabbitMQ</td>
+<td>160</td>
+<td>0.90</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority refactored">
+<td>Blackmoon FTP Server</td>
+<td>networking</td>
+<td>Blackmoon FTP Server</td>
+<td>Blackmoon FTP Server</td>
+<td>150</td>
+<td>0.90</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="high-priority">
+<td>Cisco IOS</td>
+<td>networking</td>
+<td>Cisco</td>
+<td>IOS</td>
+<td>170</td>
+<td>0.95</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Cisco IOS - Simplified Version</td>
+<td>networking</td>
+<td>Cisco</td>
+<td>IOS</td>
+<td>160</td>
+<td>0.90</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>OpenSSH Server</td>
+<td>networking</td>
+<td>OpenBSD</td>
+<td>OpenSSH</td>
+<td>200</td>
+<td>0.95</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Sami FTP Server</td>
+<td>networking</td>
+<td>Karjasoft</td>
+<td>Sami FTP Server</td>
+<td>150</td>
+<td>0.85</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority refactored">
+<td>Slimftpd</td>
+<td>networking</td>
+<td>Whitsoft Development</td>
+<td>Slimftpd</td>
+<td>150</td>
+<td>0.85</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="high-priority">
+<td>Ubuntu OS - SSH Banner</td>
+<td>os</td>
+<td>Canonical</td>
+<td>Ubuntu</td>
+<td>160</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>AWS Access Key ID</td>
+<td>secrets</td>
+<td>Amazon Web Services</td>
+<td>AWS Access Key</td>
+<td>190</td>
+<td>0.95</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Credit Card Number (Generic)</td>
+<td>secrets</td>
+<td>Financial Services</td>
+<td>Credit Card</td>
+<td>150</td>
+<td>0.60</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Visa Credit Card</td>
+<td>secrets</td>
+<td>Visa</td>
+<td>Visa Credit Card</td>
+<td>170</td>
+<td>0.80</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Email Address</td>
+<td>secrets</td>
+<td>Internet Standards</td>
+<td>Email Address</td>
+<td>160</td>
+<td>0.85</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>GitHub Personal Access Token</td>
+<td>secrets</td>
+<td>GitHub</td>
+<td>GitHub Personal Access Token</td>
+<td>190</td>
+<td>0.95</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>GitHub OAuth Access Token</td>
+<td>secrets</td>
+<td>GitHub</td>
+<td>GitHub OAuth Access Token</td>
+<td>190</td>
+<td>0.95</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Google API Key</td>
+<td>secrets</td>
+<td>Google</td>
+<td>Google API Key</td>
+<td>180</td>
+<td>0.90</td>
+<td>3</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Phone Number (US)</td>
+<td>secrets</td>
+<td>Telecommunications</td>
+<td>Phone Number</td>
+<td>150</td>
+<td>0.75</td>
+<td>4</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority refactored">
+<td>Apache Answer</td>
+<td>web</td>
+<td>Apache</td>
+<td>Answer</td>
+<td>140</td>
+<td>0.75</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="high-priority">
+<td>Apache Traffic Server</td>
+<td>web</td>
+<td>Apache</td>
+<td>Traffic Server</td>
+<td>160</td>
+<td>0.85</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Apache HTTPD Server</td>
+<td>web</td>
+<td>Apache</td>
+<td>HTTPD</td>
+<td>180</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>Apiman</td>
+<td>web</td>
+<td>Apiman</td>
+<td>Apiman</td>
+<td>140</td>
+<td>0.80</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Argo CD</td>
+<td>web</td>
+<td>Argoproj</td>
+<td>Argocd</td>
+<td>150</td>
+<td>0.85</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>Go Ethereum</td>
+<td>web</td>
+<td>Ethereum</td>
+<td>Go Ethereum</td>
+<td>140</td>
+<td>0.80</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Kibana</td>
+<td>web</td>
+<td>Elastic</td>
+<td>Kibana</td>
+<td>160</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Liferay Portal</td>
+<td>web</td>
+<td>Liferay</td>
+<td>Liferay Portal</td>
+<td>150</td>
+<td>0.80</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>Microsoft IIS Web Server</td>
+<td>web</td>
+<td>Microsoft</td>
+<td>Internet Information Services</td>
+<td>180</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>ModSecurity WAF - Server Header</td>
+<td>web</td>
+<td>Trustwave</td>
+<td>ModSecurity</td>
+<td>160</td>
+<td>0.90</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>ModSecurity WAF - Custom Header</td>
+<td>web</td>
+<td>Trustwave</td>
+<td>ModSecurity</td>
+<td>150</td>
+<td>0.85</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr class="high-priority">
+<td>NGINX Web Server</td>
+<td>web</td>
+<td>F5 Networks</td>
+<td>NGINX</td>
+<td>180</td>
+<td>0.90</td>
+<td>2</td>
+<td>No</td>
+</tr>
+<tr class="medium-priority">
+<td>ZenML</td>
+<td>web</td>
+<td>ZenML</td>
+<td>ZenML</td>
+<td>140</td>
+<td>0.80</td>
+<td>2</td>
+<td>No</td>
+</tr>
+</table>
+</body>
+</html>

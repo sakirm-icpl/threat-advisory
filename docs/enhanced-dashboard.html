@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Intelligence Exchange Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .chart-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .chart {
+            height: 300px;
+        }
+        
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .table-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .high-priority {
+            background-color: #d4edda;
+        }
+        
+        .medium-priority {
+            background-color: #fff3cd;
+        }
+        
+        .low-priority {
+            background-color: #f8d7da;
+        }
+        
+        .refactored {
+            background-color: #cce5ff;
+        }
+        
+        .priority-high {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .priority-medium {
+            color: var(--warning-color);
+            font-weight: bold;
+        }
+        
+        .priority-low {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+        
+        .confidence-high {
+            color: var(--success-color);
+        }
+        
+        .confidence-medium {
+            color: var(--warning-color);
+        }
+        
+        .confidence-low {
+            color: var(--danger-color);
+        }
+        
+        .category-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .category-web { background-color: #e3f2fd; color: #1976d2; }
+        .category-database { background-color: #e8f5e9; color: #388e3c; }
+        .category-networking { background-color: #fff8e1; color: #ff8f00; }
+        .category-cms { background-color: #fce4ec; color: #c2185b; }
+        .category-framework { background-color: #f3e5f5; color: #7b1fa2; }
+        .category-messaging { background-color: #e0f2f1; color: #00796b; }
+        .category-os { background-color: #efebe9; color: #5d4037; }
+        .category-secrets { background-color: #ffebee; color: #d32f2f; }
+        
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            min-width: 200px;
+        }
+        
+        .filter-select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .page-button {
+            padding: 8px 12px;
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-button.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .page-button:hover:not(.active) {
+            background-color: #ddd;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .timestamp {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .export-button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .export-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .refresh-button {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .refresh-button:hover {
+            background-color: #d5dbdb;
+            transform: translateY(-2px);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .chart-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title-small {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-chart-line"></i> Regex Intelligence Exchange Dashboard</h1>
+            <p class="subtitle">Comprehensive overview of pattern database metrics and details</p>
+        </header>
+        
+        <div class="timestamp">
+            Generated on: <span id="generated-time"></span>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="total-patterns">42</div>
+                <div class="stat-label">Total Patterns</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-test-cases">88</div>
+                <div class="stat-label">Total Test Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-contributors">1</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="refactored-patterns">4</div>
+                <div class="stat-label">Refactored Patterns</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h2 class="chart-title"><i class="fas fa-chart-pie"></i> Pattern Distribution</h2>
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title-small">By Category</div>
+                        <div><i class="fas fa-tag"></i></div>
+                    </div>
+                    <div id="category-data"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title-small">By Vendor</div>
+                        <div><i class="fas fa-building"></i></div>
+                    </div>
+                    <div id="vendor-data"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <div class="table-title">
+                <i class="fas fa-table"></i> Pattern Details
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    <button class="refresh-button" id="refreshButton"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    <button class="export-button" id="exportButton"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search patterns...">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="web">Web</option>
+                    <option value="database">Database</option>
+                    <option value="networking">Networking</option>
+                    <option value="cms">CMS</option>
+                    <option value="framework">Framework</option>
+                    <option value="messaging">Messaging</option>
+                    <option value="os">Operating System</option>
+                    <option value="secrets">Secrets</option>
+                </select>
+            </div>
+            
+            <table id="patternsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Vendor</th>
+                        <th>Product</th>
+                        <th>Priority</th>
+                        <th>Confidence</th>
+                        <th>Test Cases</th>
+                        <th>Refactored</th>
+                    </tr>
+                </thead>
+                <tbody id="patternsTableBody">
+                    <!-- Pattern data will be populated here -->
+                </tbody>
+            </table>
+            
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be populated here -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Regex Intelligence Exchange Dashboard | Part of the Regex Intelligence Exchange project</p>
+            <p>This dashboard provides insights into the pattern database for security professionals.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set generated time
+        document.getElementById('generated-time').textContent = new Date().toLocaleString();
+        
+        // Sample pattern data (this would be populated from the actual data)
+        const patternData = [
+            {
+                "name": "Concrete CMS",
+                "category": "cms",
+                "vendor": "ConcreteCMS",
+                "product": "Concrete CMS",
+                "priority": 150,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Drupal CMS - Generator Meta Tag",
+                "category": "cms",
+                "vendor": "Drupal",
+                "product": "Drupal",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Drupal CMS - X-Generator Header",
+                "category": "cms",
+                "vendor": "Drupal",
+                "product": "Drupal",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "WordPress CMS",
+                "category": "cms",
+                "vendor": "WordPress",
+                "product": "WordPress",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "WordPress Generator Meta Tag",
+                "category": "cms",
+                "vendor": "WordPress",
+                "product": "WordPress",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "Couchbase Server",
+                "category": "database",
+                "vendor": "Couchbase",
+                "product": "Couchbase Server",
+                "priority": 150,
+                "confidence": 0.80,
+                "test_cases": 3,
+                "refactored": true
+            },
+            {
+                "name": "MySQL Database",
+                "category": "database",
+                "vendor": "Oracle",
+                "product": "MySQL",
+                "priority": 150,
+                "confidence": 0.80,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "PostgreSQL Database - Banner",
+                "category": "database",
+                "vendor": "PostgreSQL Global Development Group",
+                "product": "PostgreSQL",
+                "priority": 170,
+                "confidence": 0.95,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Django Framework - X-Powered-By Header",
+                "category": "framework",
+                "vendor": "Django Software Foundation",
+                "product": "Django",
+                "priority": 140,
+                "confidence": 0.80,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "Docker Container ID",
+                "category": "framework",
+                "vendor": "Docker",
+                "product": "Docker Engine",
+                "priority": 140,
+                "confidence": 0.80,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Kubernetes Cluster Name",
+                "category": "framework",
+                "vendor": "Kubernetes",
+                "product": "Kubernetes",
+                "priority": 130,
+                "confidence": 0.85,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Apache Pulsar",
+                "category": "messaging",
+                "vendor": "Apache",
+                "product": "Pulsar",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "RabbitMQ - Management UI",
+                "category": "messaging",
+                "vendor": "VMware",
+                "product": "RabbitMQ",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "RabbitMQ - Server Banner",
+                "category": "messaging",
+                "vendor": "VMware",
+                "product": "RabbitMQ",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "Blackmoon FTP Server",
+                "category": "networking",
+                "vendor": "Blackmoon FTP Server",
+                "product": "Blackmoon FTP Server",
+                "priority": 150,
+                "confidence": 0.90,
+                "test_cases": 3,
+                "refactored": true
+            },
+            {
+                "name": "Cisco IOS",
+                "category": "networking",
+                "vendor": "Cisco",
+                "product": "IOS",
+                "priority": 170,
+                "confidence": 0.95,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "Cisco IOS - Simplified Version",
+                "category": "networking",
+                "vendor": "Cisco",
+                "product": "IOS",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "OpenSSH Server",
+                "category": "networking",
+                "vendor": "OpenBSD",
+                "product": "OpenSSH",
+                "priority": 200,
+                "confidence": 0.95,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Sami FTP Server",
+                "category": "networking",
+                "vendor": "Karjasoft",
+                "product": "Sami FTP Server",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Slimftpd",
+                "category": "networking",
+                "vendor": "Whitsoft Development",
+                "product": "Slimftpd",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 3,
+                "refactored": true
+            },
+            {
+                "name": "Ubuntu OS - SSH Banner",
+                "category": "os",
+                "vendor": "Canonical",
+                "product": "Ubuntu",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "AWS Access Key ID",
+                "category": "secrets",
+                "vendor": "Amazon Web Services",
+                "product": "AWS Access Key",
+                "priority": 190,
+                "confidence": 0.95,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Credit Card Number (Generic)",
+                "category": "secrets",
+                "vendor": "Financial Services",
+                "product": "Credit Card",
+                "priority": 150,
+                "confidence": 0.60,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Visa Credit Card",
+                "category": "secrets",
+                "vendor": "Visa",
+                "product": "Visa Credit Card",
+                "priority": 170,
+                "confidence": 0.80,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Email Address",
+                "category": "secrets",
+                "vendor": "Internet Standards",
+                "product": "Email Address",
+                "priority": 160,
+                "confidence": 0.85,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "GitHub Personal Access Token",
+                "category": "secrets",
+                "vendor": "GitHub",
+                "product": "GitHub Personal Access Token",
+                "priority": 190,
+                "confidence": 0.95,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "GitHub OAuth Access Token",
+                "category": "secrets",
+                "vendor": "GitHub",
+                "product": "GitHub OAuth Access Token",
+                "priority": 190,
+                "confidence": 0.95,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Google API Key",
+                "category": "secrets",
+                "vendor": "Google",
+                "product": "Google API Key",
+                "priority": 180,
+                "confidence": 0.90,
+                "test_cases": 3,
+                "refactored": false
+            },
+            {
+                "name": "Phone Number (US)",
+                "category": "secrets",
+                "vendor": "Telecommunications",
+                "product": "Phone Number",
+                "priority": 150,
+                "confidence": 0.75,
+                "test_cases": 4,
+                "refactored": false
+            },
+            {
+                "name": "Apache Answer",
+                "category": "web",
+                "vendor": "Apache",
+                "product": "Answer",
+                "priority": 140,
+                "confidence": 0.75,
+                "test_cases": 3,
+                "refactored": true
+            },
+            {
+                "name": "Apache Traffic Server",
+                "category": "web",
+                "vendor": "Apache",
+                "product": "Traffic Server",
+                "priority": 160,
+                "confidence": 0.85,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Apache HTTPD Server",
+                "category": "web",
+                "vendor": "Apache",
+                "product": "HTTPD",
+                "priority": 180,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Apiman",
+                "category": "web",
+                "vendor": "Apiman",
+                "product": "Apiman",
+                "priority": 140,
+                "confidence": 0.80,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Argo CD",
+                "category": "web",
+                "vendor": "Argoproj",
+                "product": "Argocd",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Go Ethereum",
+                "category": "web",
+                "vendor": "Ethereum",
+                "product": "Go Ethereum",
+                "priority": 140,
+                "confidence": 0.80,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Kibana",
+                "category": "web",
+                "vendor": "Elastic",
+                "product": "Kibana",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Liferay Portal",
+                "category": "web",
+                "vendor": "Liferay",
+                "product": "Liferay Portal",
+                "priority": 150,
+                "confidence": 0.80,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "Microsoft IIS Web Server",
+                "category": "web",
+                "vendor": "Microsoft",
+                "product": "Internet Information Services",
+                "priority": 180,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "ModSecurity WAF - Server Header",
+                "category": "web",
+                "vendor": "Trustwave",
+                "product": "ModSecurity",
+                "priority": 160,
+                "confidence": 0.90,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "ModSecurity WAF - Custom Header",
+                "category": "web",
+                "vendor": "Trustwave",
+                "product": "ModSecurity",
+                "priority": 150,
+                "confidence": 0.85,
+                "test_cases": 1,
+                "refactored": false
+            },
+            {
+                "name": "NGINX Web Server",
+                "category": "web",
+                "vendor": "F5 Networks",
+                "product": "NGINX",
+                "priority": 180,
+                "confidence": 0.90,
+                "test_cases": 2,
+                "refactored": false
+            },
+            {
+                "name": "ZenML",
+                "category": "web",
+                "vendor": "ZenML",
+                "product": "ZenML",
+                "priority": 140,
+                "confidence": 0.80,
+                "test_cases": 2,
+                "refactored": false
+            }
+        ];
+        
+        // Category distribution data
+        const categoryData = {
+            "cms": 5,
+            "database": 3,
+            "framework": 3,
+            "messaging": 3,
+            "networking": 6,
+            "os": 1,
+            "secrets": 8,
+            "web": 13
+        };
+        
+        // Vendor distribution data
+        const vendorData = {
+            "Amazon Web Services": 1,
+            "Apache": 4,
+            "Apiman": 1,
+            "Argoproj": 1,
+            "Blackmoon FTP Server": 1,
+            "Canonical": 1,
+            "Cisco": 2,
+            "ConcreteCMS": 1,
+            "Couchbase": 1,
+            "Django Software Foundation": 1,
+            "Docker": 1,
+            "Drupal": 2,
+            "Elastic": 1,
+            "Ethereum": 1,
+            "F5 Networks": 1,
+            "Financial Services": 1,
+            "GitHub": 2,
+            "Google": 1,
+            "Internet Standards": 1,
+            "Karjasoft": 1,
+            "Kubernetes": 1,
+            "Liferay": 1,
+            "Microsoft": 1,
+            "OpenBSD": 1,
+            "Oracle": 1,
+            "PostgreSQL Global Development Group": 1,
+            "Telecommunications": 1,
+            "Trustwave": 2,
+            "VMware": 2,
+            "Visa": 1,
+            "Whitsoft Development": 1,
+            "WordPress": 2,
+            "ZenML": 1
+        };
+        
+        // Populate category data
+        function populateCategoryData() {
+            const categoryDataDiv = document.getElementById('category-data');
+            let categoryHtml = '<div style="display: flex; flex-wrap: wrap; gap: 10px;">';
+            
+            // Sort categories by count descending
+            const sortedCategories = Object.entries(categoryData).sort((a, b) => b[1] - a[1]);
+            
+            for (const [category, count] of sortedCategories) {
+                categoryHtml += `
+                    <div style="background: #f1f1f1; padding: 10px; border-radius: 5px; min-width: 120px; text-align: center; transition: transform 0.3s ease;">
+                        <div style="font-weight: bold; font-size: 1.2em; color: var(--secondary-color);">${count}</div>
+                        <div style="font-size: 0.9em;">${category}</div>
+                    </div>
+                `;
+            }
+            
+            categoryHtml += '</div>';
+            categoryDataDiv.innerHTML = categoryHtml;
+        }
+        
+        // Populate vendor data
+        function populateVendorData() {
+            const vendorDataDiv = document.getElementById('vendor-data');
+            let vendorHtml = '<div style="max-height: 250px; overflow-y: auto;">';
+            vendorHtml += '<table style="width: 100%;">';
+            vendorHtml += '<thead><tr><th>Vendor</th><th>Count</th></tr></thead><tbody>';
+            
+            // Sort vendors by count descending
+            const sortedVendors = Object.entries(vendorData).sort((a, b) => b[1] - a[1]);
+            
+            for (const [vendor, count] of sortedVendors) {
+                vendorHtml += `<tr><td>${vendor}</td><td>${count}</td></tr>`;
+            }
+            
+            vendorHtml += '</tbody></table></div>';
+            vendorDataDiv.innerHTML = vendorHtml;
+        }
+        
+        // Populate patterns table
+        function populatePatternsTable(patterns) {
+            const tableBody = document.getElementById('patternsTableBody');
+            let tableHtml = '';
+            
+            patterns.forEach(pattern => {
+                // Determine priority class
+                let priorityClass = '';
+                if (pattern.priority >= 150) {
+                    priorityClass = 'priority-high';
+                } else if (pattern.priority >= 100) {
+                    priorityClass = 'priority-medium';
+                } else {
+                    priorityClass = 'priority-low';
+                }
+                
+                // Determine confidence class
+                let confidenceClass = '';
+                if (pattern.confidence >= 0.8) {
+                    confidenceClass = 'confidence-high';
+                } else if (pattern.confidence >= 0.5) {
+                    confidenceClass = 'confidence-medium';
+                } else {
+                    confidenceClass = 'confidence-low';
+                }
+                
+                // Determine refactored status
+                const refactoredStatus = pattern.refactored ? 'Yes' : 'No';
+                
+                tableHtml += `
+                    <tr class="${pattern.priority >= 150 ? 'high-priority' : pattern.priority >= 100 ? 'medium-priority' : 'low-priority'} ${pattern.refactored ? 'refactored' : ''}">
+                        <td>${pattern.name}</td>
+                        <td><span class="category-tag category-${pattern.category}">${pattern.category}</span></td>
+                        <td>${pattern.vendor}</td>
+                        <td>${pattern.product}</td>
+                        <td class="${priorityClass}">${pattern.priority}</td>
+                        <td class="${confidenceClass}">${pattern.confidence.toFixed(2)}</td>
+                        <td>${pattern.test_cases}</td>
+                        <td>${refactoredStatus}</td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = tableHtml;
+        }
+        
+        // Filter patterns based on search and category
+        function filterPatterns() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            
+            let filteredPatterns = patternData;
+            
+            // Apply search filter
+            if (searchTerm) {
+                filteredPatterns = filteredPatterns.filter(pattern => 
+                    pattern.name.toLowerCase().includes(searchTerm) ||
+                    pattern.vendor.toLowerCase().includes(searchTerm) ||
+                    pattern.product.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Apply category filter
+            if (categoryFilter !== 'all') {
+                filteredPatterns = filteredPatterns.filter(pattern => 
+                    pattern.category === categoryFilter
+                );
+            }
+            
+            populatePatternsTable(filteredPatterns);
+        }
+        
+        // Export data as CSV
+        function exportData() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Name,Category,Vendor,Product,Priority,Confidence,Test Cases,Refactored\n";
+            
+            patternData.forEach(pattern => {
+                csvContent += `"${pattern.name}","${pattern.category}","${pattern.vendor}","${pattern.product}",${pattern.priority},${pattern.confidence},${pattern.test_cases},${pattern.refactored}\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "regex_patterns_dashboard.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Refresh data
+        function refreshData() {
+            // In a real application, this would fetch fresh data from the server
+            document.getElementById('generated-time').textContent = new Date().toLocaleString();
+            populateCategoryData();
+            populateVendorData();
+            populatePatternsTable(patternData);
+        }
+        
+        // Initialize the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate charts
+            populateCategoryData();
+            populateVendorData();
+            
+            // Populate patterns table
+            populatePatternsTable(patternData);
+            
+            // Set up event listeners
+            document.getElementById('searchInput').addEventListener('input', filterPatterns);
+            document.getElementById('categoryFilter').addEventListener('change', filterPatterns);
+            document.getElementById('exportButton').addEventListener('click', exportData);
+            document.getElementById('refreshButton').addEventListener('click', refreshData);
+        });
+    </script>
+</body>
+</html>

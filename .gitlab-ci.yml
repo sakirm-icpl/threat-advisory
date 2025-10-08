@@ -1,0 +1,45 @@
+# GitLab CI Configuration for Regex Intelligence Exchange
+
+stages:
+  - validate
+  - test
+  - deploy
+
+variables:
+  PYTHON_VERSION: "3.8"
+
+# Validate all patterns
+validate-patterns:
+  stage: validate
+  image: python:${PYTHON_VERSION}
+  script:
+    - python tools/enhanced-validate-patterns.py all
+    - python tools/audit-patterns-security.py
+  artifacts:
+    reports:
+      junit: security-audit-report.xml
+    paths:
+      - SECURITY_AUDIT_REPORT.md
+  only:
+    - merge_requests
+    - master
+
+# Test pattern matching performance
+test-performance:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  script:
+    - python tools/enhanced-validate-patterns.py all
+  only:
+    - merge_requests
+    - master
+
+# Deploy documentation
+deploy-docs:
+  stage: deploy
+  image: node:14
+  script:
+    - echo "Deploying documentation site"
+    # Add deployment commands here
+  only:
+    - master

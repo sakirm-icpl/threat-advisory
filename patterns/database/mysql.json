@@ -11,15 +11,34 @@
       "confidence": 0.8,
       "metadata": {
         "author": "Security Scanner Team",
-        "created_at": "2024-01-01T00:00:00",
-        "updated_at": "2024-01-01T00:00:00",
+        "created_at": "2024-01-01",
+        "updated_at": "2024-01-01",
         "description": "Detects MySQL version from various sources including error messages and banners. This is a general pattern that may need refinement for specific contexts.",
-        "tags": ["database", "mysql", "oracle"],
+        "tags": [
+          "database",
+          "mysql",
+          "oracle"
+        ],
         "test_cases": [
           {
             "input": "ERROR 1045 (28000): Access denied for user 'user'@'localhost' (using password: YES) MySQL 8.0.28",
             "expected_version": "8.0.28"
           }
+        ],
+        "contributors": [
+          "Security Scanner Team"
+        ],
+        "supported_engines": [
+          "python",
+          "javascript",
+          "go"
+        ],
+        "runtime_complexity": "O(n)",
+        "false_positive_likelihood": "medium",
+        "false_negative_likelihood": "medium",
+        "platform_tags": [
+          "database",
+          "backend"
         ]
       }
     }

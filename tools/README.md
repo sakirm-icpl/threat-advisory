@@ -1,65 +1,169 @@
-# Tools
+# Tools and Utilities
 
-This directory contains utility scripts for working with the pattern database.
+This directory contains various tools and utilities for managing, validating, and using the Regex Intelligence Exchange pattern database.
 
 ## Validation Tools
 
-### validate-pattern.py
+### `enhanced-validate-patterns.py`
+Advanced pattern validator with security checks including ReDoS detection, performance testing, and fuzz testing.
 
-Validates a single pattern file against our schema and tests the regex patterns against provided test cases.
-
-Usage:
 ```bash
-python validate-pattern.py ../patterns/web/apache.json
+python enhanced-validate-patterns.py patterns/web/apache.json
+python enhanced-validate-patterns.py all
 ```
 
-### validate-all-patterns.py
+### `audit-patterns-security.py`
+Security auditor that identifies potential ReDoS vulnerabilities and other security issues.
 
-Validates all pattern files in the repository.
+```bash
+python audit-patterns-security.py
+```
 
-Usage:
+### `validate-all-patterns.py`
+Original validator that checks all patterns against the schema and runs test cases.
+
 ```bash
 python validate-all-patterns.py
 ```
 
-## Summary Tools
+### `validate-pattern.py`
+Original validator for individual pattern files.
 
-### generate-pattern-summary.py
+```bash
+python validate-pattern.py patterns/web/apache.json
+```
 
-Generates a summary report of all patterns in the database.
+## Management Tools
 
-Usage:
+### `update-patterns-metadata.py`
+Updates existing pattern files with new metadata fields required by enhanced validation tools.
+
+```bash
+python update-patterns-metadata.py
+```
+
+### `generate-pattern-summary.py`
+Generates a statistical summary of all patterns in the database.
+
 ```bash
 python generate-pattern-summary.py
 ```
 
-## Tool Requirements
+### `generate-dashboard.py`
+Creates an HTML dashboard showing pattern metrics and details.
 
-All tools are written in Python and require:
-- Python 3.6 or higher
+```bash
+python generate-dashboard.py
+```
 
-No additional Python packages are required for the validation tools.
+### `generate-leaderboard.py`
+Generates a contributor leaderboard based on pattern metadata.
 
-## Contributing to Tools
+```bash
+python generate-leaderboard.py
+```
 
-When adding new tools or modifying existing ones:
+## Analysis Tools
 
-1. Ensure the tool is well-documented with usage examples
-2. Include error handling for common failure cases
-3. Follow Python best practices and coding standards
-4. Test the tool thoroughly before submitting
-5. Update this README with information about new tools
+### `explain-pattern.py`
+Provides human-readable explanations of regex patterns.
 
-## Tool Descriptions
+```bash
+python explain-pattern.py "Server: Apache/(\d+\.\d+\.\d+)"
+python explain-pattern.py patterns/web/apache.json
+```
 
-### Pattern Validation
+## Integration Libraries
 
-The validation tools check:
+### `pattern_matcher.py`
+Python library for programmatic pattern matching.
 
-1. JSON schema compliance
-2. Regex pattern compilation
-3. Test case execution
-4. Metadata completeness
-5. Priority and confidence score ranges
+```python
+from tools.pattern_matcher import PatternMatcher
+matcher = PatternMatcher('patterns')
+results = matcher.match_text('Server: Apache/2.4.41 (Ubuntu)')
+```
 
-These tools help ensure that all patterns in the database meet our quality standards and function correctly.
+### `pattern_matcher.go`
+Go library for programmatic pattern matching.
+
+```bash
+go run pattern_matcher.go "Server: Apache/2.4.41 (Ubuntu)"
+```
+
+### `pattern_matcher.rb`
+Ruby library for programmatic pattern matching.
+
+```bash
+ruby pattern_matcher.rb "Server: Apache/2.4.41 (Ubuntu)"
+```
+
+## Browser-Based Tools
+
+### `pattern-tester.html`
+Interactive web-based tool for testing regex patterns.
+
+Open `docs/pattern-tester.html` in a web browser to use.
+
+## Usage Examples
+
+### Validating Patterns
+
+```bash
+# Validate a single pattern
+python enhanced-validate-patterns.py patterns/web/apache.json
+
+# Validate all patterns
+python enhanced-validate-patterns.py all
+
+# Generate security audit report
+python audit-patterns-security.py
+```
+
+### Using the Python Integration Library
+
+```python
+from tools.pattern_matcher import PatternMatcher
+
+# Initialize matcher
+matcher = PatternMatcher('patterns')
+
+# Match patterns against text
+results = matcher.match_text('Server: Apache/2.4.41 (Ubuntu)')
+for result in results:
+    print(f"Pattern: {result['pattern_name']}")
+    print(f"Version: {result['version']}")
+    print(f"Confidence: {result['confidence']}")
+
+# Match patterns against a batch of texts
+texts = [
+    'Server: Apache/2.4.41 (Ubuntu)',
+    'X-Powered-By: PHP/7.4.3',
+    'Database: MySQL 8.0.21'
+]
+batch_results = matcher.match_batch(texts)
+```
+
+### Using the Pattern Explainer
+
+```bash
+# Explain a regex pattern
+python explain-pattern.py "Server: Apache/(\d+\.\d+\.\d+)"
+
+# Explain patterns from a JSON file
+python explain-pattern.py patterns/web/apache.json
+```
+
+## Contributing
+
+To contribute new tools or improvements to existing tools:
+
+1. Fork the repository
+2. Create a new branch for your changes
+3. Add your tool or modify existing tools
+4. Update this README with documentation for your changes
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
